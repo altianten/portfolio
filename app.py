@@ -1,14 +1,20 @@
-# --- 1. TAMBAHKAN IMPORT DI PALING ATAS ---
+import os
 from flask import Flask, render_template, request, jsonify
 import google.generativeai as genai
+from dotenv import load_dotenv  # <--- Tambah ini
+
+# 1. Load kunci rahasia dari file .env (hanya untuk di laptop)
+load_dotenv()
 
 app = Flask(__name__)
-# --- 2. KONFIGURASI AI ---
-# GANTI 'PASTE_API_KEY_DISINI' dengan API Key yang kamu dapat tadi
-# Nanti saat deploy ke Render, kita pakai cara yang lebih aman (Environment Variable)
-MY_API_KEY = "AIzaSyBGPVpS3DVIg7fxCNmxHRbKO-q7TZuYYxc"
-genai.configure(api_key=MY_API_KEY)
 
+# 2. Ambil kuncinya dari brankas sistem, bukan ditulis langsung
+MY_API_KEY = os.getenv("API_KEY")
+
+if not MY_API_KEY:
+    print("❌ Error: API Key tidak ditemukan! Pastikan sudah setting environment variable.")
+
+genai.configure(api_key=MY_API_KEY)
 # --- 3. CONTEKAN UNTUK AI (DATA DIRIMU) ---
 # Ini yang bikin AI-nya pinter soal kamu.
 PORTFOLIO_CONTEXT = """

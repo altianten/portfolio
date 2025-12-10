@@ -1,0 +1,21 @@
+# 1. Gunakan image Python yang ringan
+FROM python:3.10-slim
+
+# 2. Set folder kerja di dalam container
+WORKDIR /app
+
+# 3. Copy file requirements dulu (biar cache-nya efisien)
+COPY requirements.txt .
+
+# 4. Install library yang dibutuhkan
+RUN pip install --no-cache-dir -r requirements.txt
+
+# 5. Copy seluruh kode proyek kamu ke dalam container
+COPY . .
+
+# 6. Buka port 8080 (Standar Cloud)
+EXPOSE 8080
+
+# 7. Perintah untuk menyalakan server saat container jalan
+# Kita pakai Gunicorn agar kuat menangani banyak user
+CMD ["gunicorn", "-b", "0.0.0.0:8080", "app:app"]
